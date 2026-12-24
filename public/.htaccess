@@ -11,14 +11,14 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Send both public hostnames to HTTPS www, retaining path and query.
+  RewriteCond %{HTTP_HOST} ^guptatailors\.com$ [NC]
+  RewriteRule ^ https://www.guptatailors.com%{REQUEST_URI} [R=301,L,NE]
 
-  # Use one host: www.guptatailors.com -> guptatailors.com
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\.guptatailors\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^ https://www.guptatailors.com%{REQUEST_URI} [R=301,L,NE]
 
   # /about.html -> /about (clean URLs, avoids duplicate pages in Google)
   RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?] [NC]
