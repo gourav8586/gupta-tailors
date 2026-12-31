@@ -39,7 +39,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: auto; }
   html, body { line-height: normal; }
   body { @apply bg-white text-ink font-sans; }
   button, a { font: inherit; }
