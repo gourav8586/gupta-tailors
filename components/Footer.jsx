@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { ADDRESS, MAPS_URL, PHONE, PHONE_DISPLAY } from "../lib/site";
+import CopyrightYear from "./CopyrightYear";
 import SocialLinks from "./Social";
 
 const HEADING = "mb-[18px] text-[17px] font-bold tracking-[1px] text-[#e4c578]";
@@ -43,7 +44,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container flex flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-[rgba(255,255,255,.12)] py-[14px] text-center text-[14px] tracking-[.3px] text-white max-[761px]:block max-[761px]:leading-[2] max-[561px]:flex">
-        <span>© 1979 - {new Date().getFullYear()} Gupta Tailors. All Rights Reserved.</span>
+        <span>© 1979 - <CopyrightYear initialYear={new Date().getFullYear()} /> Gupta Tailors. All Rights Reserved.</span>
       </div>
     </footer>
   );
